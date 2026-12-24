@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use PipeRCA-Obs, please cite this dataset release."
+title: "PipeRCA-Obs: A Benchmark for Root-Cause Analysis in Enterprise-Style Data Pipelines Under Partial Observability"
+type: dataset
+authors:
+  - family-names: "Barla"
+    given-names: "Mudiraj Alankritha Barla"
+    email: "alankritha18@gmail.com"
+abstract: >-
+  PipeRCA-Obs is a reusable benchmark for root-cause analysis in enterprise-style
+  data pipelines under partial observability. The dataset is organized around
+  failure episodes with initiating-event labels, manifestation events,
+  propagation structure, and cross-layer evidence.
+version: "0.1.0"
+date-released: "2026-12-24"
+license: "MIT"
+keywords:
+  - root-cause analysis
+  - data pipelines
+  - partial observability
+  - temporal reasoning
+  - benchmark dataset
+  - incident diagnosis
