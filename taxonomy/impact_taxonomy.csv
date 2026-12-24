@@ -1,0 +1,12 @@
+impact_code,impact_label,severity,description,example
+PIPELINE_FAILURE,Pipeline Failure,high,One or more pipeline jobs fail to complete successfully,Daily ETL job exits with non-zero status
+SLA_MISS,SLA Miss,high,A data or job SLA deadline is missed,Morning dashboard data not ready by 08:00 SLA
+DATA_LOSS,Data Loss,critical,Data is permanently lost or not ingested for a time window,One day of transaction records missing from warehouse
+DATA_CORRUPTION,Data Corruption,critical,Data is written incorrectly and downstream consumers receive wrong values,Revenue figures doubled due to duplicate ingestion
+PARTIAL_LOAD,Partial Load,medium,Only a subset of expected data is successfully loaded,Only 60% of daily records ingested before job failure
+STALE_DATA,Stale Data,medium,Data is not refreshed and consumers read outdated values,Dashboard shows yesterday's data instead of today
+DELAYED_LOAD,Delayed Load,low,Data arrives or is processed later than expected but eventually completes,Pipeline finishes 3 hours after expected completion time
+DOWNSTREAM_BLOCK,Downstream Block,high,Downstream jobs or consumers are blocked waiting for upstream output,Five dependent jobs queued and waiting for failed upstream job
+ALERT_STORM,Alert Storm,medium,A failure triggers a large volume of secondary alerts,120 alerts fired in 10 minutes from one root failure
+SERVICE_DEGRADATION,Service Degradation,medium,A dependent service experiences degraded performance or partial unavailability,Analytics API returns 503 errors due to missing data
+NO_IMPACT,No Impact,low,Failure was contained and no downstream consumer was affected,Job retried and completed successfully within SLA window

@@ -1,0 +1,25 @@
+root_cause_code,root_cause_label,layer,category,description,example
+SCHEMA_CHANGE,Schema Change,data,data_quality,An upstream schema change breaks downstream expectations,A column is renamed or dropped in a source table
+DATA_TYPE_MISMATCH,Data Type Mismatch,data,data_quality,A field value type does not match the expected schema type,Integer field receives string values
+NULL_VIOLATION,Null Constraint Violation,data,data_quality,A required field receives null or empty values unexpectedly,Primary key field arrives as NULL
+VOLUME_ANOMALY,Data Volume Anomaly,data,data_quality,Unexpected spike or drop in record volume,Row count drops to zero in a daily feed
+DUPLICATE_RECORDS,Duplicate Records,data,data_quality,Unexpected duplicate rows violate uniqueness expectations,Same transaction ID appears multiple times
+LATE_ARRIVAL,Late Data Arrival,data,data_quality,Data arrives outside the expected ingestion window,Partition data arrives 6 hours after SLA window
+CORRUPT_FILE,Corrupt or Malformed File,data,data_quality,A source file is unreadable or structurally malformed,CSV file has mismatched delimiters
+OOM_KILL,Out-of-Memory Kill,compute,resource,A process is killed by the OS or scheduler due to memory exhaustion,Spark executor killed due to memory limit
+CPU_THROTTLE,CPU Throttling,compute,resource,Excessive CPU usage causes job slowdown or failure,Worker node CPU pinned at 100% causing timeouts
+DISK_FULL,Disk Full,compute,resource,A worker or storage node runs out of disk space,Temp storage exhausted during large sort operation
+NETWORK_TIMEOUT,Network Timeout,compute,resource,A network call exceeds its timeout threshold,S3 read times out after 30 seconds
+INFRA_FAILURE,Infrastructure Node Failure,compute,resource,A compute node or VM fails unexpectedly,Worker node crashes mid-task
+DEPENDENCY_FAILURE,Upstream Dependency Failure,compute,resource,A required upstream job or service fails or does not complete,Upstream ETL job fails before downstream job starts
+CONFIG_CHANGE,Configuration Change,orchestration,deployment,A configuration parameter is changed and causes unexpected behavior,Batch size reduced causing memory inefficiency
+BAD_DEPLOY,Bad Deployment,orchestration,deployment,A new code or container deployment introduces a regression,New DAG version contains a syntax error
+SCHEDULE_DRIFT,Schedule Drift,orchestration,deployment,A job runs at an unexpected time causing cascade misalignment,Daily job delayed by 4 hours due to cron misconfiguration
+MISSING_TRIGGER,Missing Trigger Event,orchestration,deployment,An expected trigger signal never arrives,Sensor never receives upstream completion signal
+BACKFILL_CONFLICT,Backfill Conflict,orchestration,deployment,A backfill run conflicts with a live production run,Two DAG runs write to same partition simultaneously
+CRED_ROTATION,Credential Rotation Failure,security,access,A credential or secret is rotated incorrectly or not propagated,API key rotated but new key not updated in secret store
+PERMISSION_DENIED,Permission Denied,security,access,A job or service lacks the required permission at runtime,IAM role lacks read access to source bucket
+TOKEN_EXPIRY,Token Expiry,security,access,An authentication token expires during a long-running job,OAuth token expires mid-pipeline execution
+POLICY_CHANGE,Policy or ACL Change,security,access,A policy or access control list change blocks a previously allowed operation,Data access policy tightened blocking pipeline service account
+QUOTA_EXCEEDED,Quota Exceeded,security,access,A usage quota is exceeded causing API or resource rejection,BigQuery daily quota exceeded blocking query execution
+UNKNOWN,Unknown Root Cause,unknown,unknown,Root cause could not be determined from available evidence,Insufficient evidence to assign a specific root cause code

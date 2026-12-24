@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/pipe_rca_obs/schema/annotations_schema.json",
+  "title": "PipeRCA-Obs annotations.csv schema",
+  "description": "Machine-readable schema for the annotations.csv table in the PipeRCA-Obs benchmark.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "annotation_id",
+    "episode_id",
+    "initiating_event_id",
+    "manifestation_event_id",
+    "primary_root_cause_code",
+    "propagation_summary",
+    "adjudication_status",
+    "annotator_count",
+    "final_confidence"
+  ],
+  "properties": {
+    "annotation_id": {
+      "type": "string",
+      "pattern": "^AN[0-9]{4,6}$",
+      "description": "Stable annotation record identifier."
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^EP[0-9]{4,6}$",
+      "description": "Foreign key to episodes.csv."
+    },
+    "initiating_event_id": {
+      "type": "string",
+      "pattern": "^EV[0-9]{4,6}$",
+      "description": "Adjudicated initiating event for the failure episode."
+    },
+    "manifestation_event_id": {
+      "type": "string",
+      "pattern": "^EV[0-9]{4,6}$",
+      "description": "Adjudicated manifestation event where the failure becomes externally visible."
+    },
+    "primary_root_cause_code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Primary root-cause taxonomy label assigned to the episode."
+    },
+    "secondary_root_cause_code": {
+      "type": ["string", "null"],
+      "description": "Optional secondary taxonomy label when the episode contains a meaningful contributing cause."
+    },
+    "propagation_summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short natural-language summary of the causal chain from initiating event to manifestation."
+    },
+    "adjudication_status": {
+      "type": "string",
+      "enum": [
+        "single_annotator",
+        "reviewed",
+        "adjudicated",
+        "needs_review"
+      ],
+      "description": "Status of the annotation workflow for the episode."
+    },
+    "annotator_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of annotators contributing to the final record."
+    },
+    "final_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Final adjudicated confidence score for the annotation record."
+    },
+    "adjudicator_notes": {
+      "type": ["string", "null"],
+      "description": "Optional notes explaining disagreement resolution or uncertainty."
+    }
+  },
+  "examples": [
+    {
+      "annotation_id": "AN0001",
+      "episode_id": "EP0001",
+      "initiating_event_id": "EV0001",
+      "manifestation_event_id": "EV0004",
+      "primary_root_cause_code": "secret_credential_failure",
+      "secondary_root_cause_code": null,
+      "propagation_summary": "Expired credential prevented warehouse login; extraction failed; freshness SLA was breached.",
+      "adjudication_status": "adjudicated",
+      "annotator_count": 2,
+      "final_confidence": 0.96,
+      "adjudicator_notes": "Both annotators agreed after review of delayed audit evidence."
+    }
+  ]
+}

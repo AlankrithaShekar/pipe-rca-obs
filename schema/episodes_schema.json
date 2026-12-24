@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema/episodes_schema.json",
+  "title": "PipeRCA-Obs episodes.csv schema",
+  "description": "Schema for episode-level records in the PipeRCA-Obs benchmark.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "episode_id",
+    "pipeline_id",
+    "environment",
+    "system_type",
+    "episode_start_ts",
+    "episode_end_ts",
+    "observation_window_start_ts",
+    "observation_window_end_ts",
+    "initiating_event_id",
+    "primary_impacted_asset_id",
+    "root_cause_code",
+    "impact_code",
+    "severity",
+    "missing_evidence_profile",
+    "delayed_evidence_profile",
+    "contradiction_profile",
+    "observable_evidence_fraction",
+    "annotator_confidence",
+    "split"
+  ],
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "pattern": "^EP[0-9]{6}$",
+      "description": "Unique stable episode identifier. Example: EP000123."
+    },
+    "pipeline_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pipeline or workflow identifier."
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["prod", "staging", "test", "synthetic-hybrid"],
+      "description": "Execution environment for the episode."
+    },
+    "system_type": {
+      "type": "string",
+      "enum": ["batch", "streaming", "hybrid"],
+      "description": "Pipeline system type."
+    },
+    "episode_start_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp at which the initiating event occurs."
+    },
+    "episode_end_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp at which the cascade ends or the incident is contained."
+    },
+    "observation_window_start_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Earliest included context timestamp."
+    },
+    "observation_window_end_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Latest included diagnosis timestamp."
+    },
+    "initiating_event_id": {
+      "type": "string",
+      "pattern": "^EV[0-9]{6}$",
+      "description": "Foreign key to the initiating event in events.csv."
+    },
+    "manifestation_event_id": {
+      "type": ["string", "null"],
+      "pattern": "^EV[0-9]{6}$",
+      "description": "Foreign key to the first externally visible failure event in events.csv."
+    },
+    "primary_impacted_asset_id": {
+      "type": "string",
+      "pattern": "^AS[0-9]{6}$",
+      "description": "Foreign key to the primary impacted asset in assets.csv."
+    },
+    "root_cause_code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Controlled code from root_cause_taxonomy.csv."
+    },
+    "impact_code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Controlled code from impact_taxonomy.csv."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"],
+      "description": "Episode severity label."
+    },
+    "missing_evidence_profile": {
+      "type": "string",
+      "enum": ["none", "light", "medium", "heavy"],
+      "description": "Missing-evidence condition assigned to the episode."
+    },
+    "delayed_evidence_profile": {
+      "type": "string",
+      "enum": ["none", "short", "medium", "long"],
+      "description": "Delayed-evidence condition assigned to the episode."
+    },
+    "contradiction_profile": {
+      "type": "string",
+      "enum": ["none", "mild", "severe"],
+      "description": "Contradiction condition assigned to the episode."
+    },
+    "observable_evidence_fraction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Fraction of evidence exposed in the observed view."
+    },
+    "annotator_confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Confidence in the episode-level annotation."
+    },
+    "split": {
+      "type": "string",
+      "enum": ["train", "val", "test"],
+      "description": "Dataset split membership."
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Optional free-text notes for the episode."
+    }
+  },
+  "allOf": [
+    {
+      "description": "episode_start_ts should be earlier than or equal to episode_end_ts; validate in release checks."
+    },
+    {
+      "description": "observation_window_start_ts should be earlier than or equal to episode_start_ts; validate in release checks."
+    },
+    {
+      "description": "observation_window_end_ts should be later than or equal to episode_end_ts; validate in release checks."
+    }
+  ],
+  "examples": [
+    {
+      "episode_id": "EP000123",
+      "pipeline_id": "daily_revenue_etl",
+      "environment": "prod",
+      "system_type": "batch",
+      "episode_start_ts": "2026-01-14T01:00:00Z",
+      "episode_end_ts": "2026-01-14T02:20:00Z",
+      "observation_window_start_ts": "2026-01-14T00:00:00Z",
+      "observation_window_end_ts": "2026-01-14T03:20:00Z",
+      "initiating_event_id": "EV000321",
+      "manifestation_event_id": "EV000327",
+      "primary_impacted_asset_id": "AS000045",
+      "root_cause_code": "security_bad_credential_rotation",
+      "impact_code": "sla_miss",
+      "severity": "high",
+      "missing_evidence_profile": "light",
+      "delayed_evidence_profile": "short",
+      "contradiction_profile": "none",
+      "observable_evidence_fraction": 0.78,
+      "annotator_confidence": 0.92,
+      "split": "train",
+      "notes": "Credential rotation caused extraction failure and downstream SLA miss."
+    }
+  ]
+}
