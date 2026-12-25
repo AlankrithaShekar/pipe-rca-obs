@@ -4,8 +4,14 @@ title: "PipeRCA-Obs: A Benchmark for Root-Cause Analysis in Enterprise-Style Dat
 type: dataset
 authors:
   - family-names: "Barla"
-    given-names: "Mudiraj Alankritha Barla"
+    given-names: "Mudiraj Alankritha"
     email: "alankritha18@gmail.com"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0009-6122-5653"
+  - family-names: "Madaboina"
+    given-names: "Nanda Gopal Das"
+    email: "mbnandagopaldas84@gmail.com"
+    affiliation: "Independent Researcher"
 abstract: >-
   PipeRCA-Obs is a reusable benchmark for root-cause analysis in enterprise-style
   data pipelines under partial observability. The dataset is organized around
