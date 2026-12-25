@@ -145,9 +145,6 @@ Repository maintainers should:
 The dataset should be distributed under a clearly stated repository license and release version.
 
 Before a formal public release:
-- add the selected license to `LICENSE`;
-- add citation metadata to `CITATION.cff`;
-- attach a version number to the release;
 - and archive the release if a DOI-backed record is desired.
 
 ## Maintenance and versioning

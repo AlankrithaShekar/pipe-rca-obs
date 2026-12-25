@@ -232,16 +232,20 @@ A representative episode might look like this:
 
 This kind of example shows why the dataset must preserve time order, cross-layer linkage, and the difference between hidden cause and visible symptom.
 
-## Current release scope
+## Current release scope — v0.1.0
 
-The starter design recommends an initial pilot with:
-- 25 to 50 episodes;
+This pilot release contains:
+
+- 100 failure episodes with fully adjudicated labels;
 - 4 primary layers: data, compute, orchestration, and security;
-- 8 to 12 root-cause codes;
-- 3 observability conditions: full, masked, and delayed;
-- 1 adjudicated initiating event per episode.
+- 21 root-cause codes across 5 categories: data quality, resource, deployment, access, and unknown;
+- 4 observability conditions per episode: full, masked, delayed, and contradictory;
+- 1 adjudicated initiating event per episode, distinct from the manifestation event;
+- 70/15/15 train/val/test split with 400 total split rows across all conditions.
 
-Treat these numbers as a pilot target, not a fixed upper bound for future releases.
+Future releases will expand episode count, add new pipeline archetypes, and introduce additional root-cause categories.
+
+
 
 ## Documentation
 
@@ -252,16 +256,6 @@ Use the supporting docs for deeper details.
 - `docs/data_generation_protocol.md`: how episodes and evidence artifacts were created or curated.
 - `docs/quality_checks.md`: consistency, validation, and integrity checks for release.
 
-## Release checklist
-
-Before publishing a real release, update the repository metadata and release records.
-
-- Add author information to `CITATION.cff`.
-- Choose and add a license in `LICENSE`.
-- Set the repository URL and contact information.
-- Add the dataset version and archived release identifier or DOI.
-- Verify that schemas, taxonomy files, data tables, and evidence paths are internally consistent.
-- Change id$ field to represent current Github URL once repo is created
 
 ## Status
 

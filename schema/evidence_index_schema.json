@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/schema/evidence_index_schema.json",
+  "$id": "https://github.com/AlankrithaShekar/pipe-rca-obs/blob/main/schema/evidence_index_schema.json",
   "title": "evidence_index.csv row schema",
   "description": "Schema for a single row in evidence_index.csv for the PipeRCA-Obs benchmark.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/pipe_rca_obs/schema/propagation_edges_schema.json",
+  "$id": "https://github.com/AlankrithaShekar/pipe-rca-obs/blob/main/schema/propagation_edges_schema.json",
   "title": "PipeRCA-Obs propagation_edges.csv schema",
   "description": "Machine-readable schema for the propagation_edges.csv table in the PipeRCA-Obs benchmark.",
   "type": "object",
