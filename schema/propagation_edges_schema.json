@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/pipe_rca_obs/schema/propagation_edges_schema.json",
+  "title": "PipeRCA-Obs propagation_edges.csv schema",
+  "description": "Machine-readable schema for the propagation_edges.csv table in the PipeRCA-Obs benchmark.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "edge_id",
+    "episode_id",
+    "src_event_id",
+    "dst_event_id",
+    "edge_type",
+    "lag_sec",
+    "evidence_basis",
+    "confidence_score"
+  ],
+  "properties": {
+    "edge_id": {
+      "type": "string",
+      "pattern": "^ED[0-9]{4,6}$",
+      "description": "Stable propagation-edge identifier."
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^EP[0-9]{4,6}$",
+      "description": "Foreign key to episodes.csv."
+    },
+    "src_event_id": {
+      "type": "string",
+      "pattern": "^EV[0-9]{4,6}$",
+      "description": "Source event identifier for the directed propagation link."
+    },
+    "dst_event_id": {
+      "type": "string",
+      "pattern": "^EV[0-9]{4,6}$",
+      "description": "Destination event identifier for the directed propagation link."
+    },
+    "edge_type": {
+      "type": "string",
+      "enum": [
+        "causes",
+        "enables",
+        "amplifies",
+        "masks",
+        "precedes"
+      ],
+      "description": "Semantic type of the propagation relationship."
+    },
+    "lag_sec": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Observed or adjudicated lag in seconds between the source and destination events."
+    },
+    "evidence_basis": {
+      "type": "string",
+      "enum": [
+        "direct",
+        "inferred",
+        "mixed"
+      ],
+      "description": "Whether the edge is supported directly by evidence, inferred by annotators, or based on both."
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence assigned to the propagation link."
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Optional free-text note for edge-level annotation details."
+    }
+  },
+  "examples": [
+    {
+      "edge_id": "ED0001",
+      "episode_id": "EP0001",
+      "src_event_id": "EV0001",
+      "dst_event_id": "EV0003",
+      "edge_type": "causes",
+      "lag_sec": 970,
+      "evidence_basis": "direct",
+      "confidence_score": 0.97,
+      "notes": "Credential failure directly caused downstream extraction failure."
+    }
+  ]
+}

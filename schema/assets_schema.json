@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/pipe_rca_obs/schema/assets_schema.json",
+  "title": "PipeRCA-Obs assets.csv schema",
+  "description": "Machine-readable schema for the assets.csv table in the PipeRCA-Obs benchmark.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id",
+    "episode_id",
+    "asset_name",
+    "asset_type",
+    "layer"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "pattern": "^AS[0-9]{6}$",
+      "description": "Stable asset identifier."
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^EP[0-9]{6}$",
+      "description": "Foreign key to episodes.csv."
+    },
+    "asset_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable asset name."
+    },
+    "asset_type": {
+      "type": "string",
+      "enum": [
+        "dataset",
+        "table",
+        "topic",
+        "job",
+        "task",
+        "pod",
+        "container",
+        "vm",
+        "service",
+        "dag",
+        "secret",
+        "role",
+        "policy"
+      ],
+      "description": "Asset type from the controlled vocabulary."
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "data",
+        "compute",
+        "orchestration",
+        "security",
+        "observability"
+      ],
+      "description": "System layer where the asset belongs."
+    },
+    "parent_asset_id": {
+      "type": ["string", "null"],
+      "pattern": "^AS[0-9]{6}$",
+      "description": "Optional pointer to a parent asset."
+    },
+    "criticality": {
+      "type": ["string", "null"],
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical",
+        null
+      ],
+      "description": "Optional business criticality label."
+    }
+  },
+  "examples": [
+    {
+      "asset_id": "AS000101",
+      "episode_id": "EP000001",
+      "asset_name": "orders_daily_dag",
+      "asset_type": "dag",
+      "layer": "orchestration",
+      "parent_asset_id": null,
+      "criticality": "high"
+    }
+  ]
+}

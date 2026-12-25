@@ -1,0 +1,6 @@
+layer_code,layer_label,description,example_assets,example_event_types
+data,Data Layer,Events and assets related to data artifacts such as tables datasets files schemas and data quality,datasets tables files partitions schemas,schema_change null_violation volume_anomaly duplicate_records late_arrival corrupt_file
+compute,Compute Layer,Events and assets related to computational resources such as jobs tasks workers and runtimes,jobs tasks workers executors virtual machines containers,oom_kill cpu_throttle disk_full network_timeout infra_failure dependency_failure
+orchestration,Orchestration Layer,Events and assets related to workflow scheduling deployment and pipeline coordination,dags workflows schedules triggers deployments,config_change bad_deploy schedule_drift missing_trigger backfill_conflict
+security,Security Layer,Events and assets related to access control credentials secrets policies and permissions,secrets iam_roles policies service_accounts api_keys,cred_rotation permission_denied token_expiry policy_change quota_exceeded
+observability,Observability Layer,Events and assets related to monitoring alerting logging and tracing infrastructure,monitors alerts dashboards log_streams trace_exporters,alert_fired metric_threshold_breach log_anomaly sla_miss

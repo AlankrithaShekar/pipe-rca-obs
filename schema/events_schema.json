@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schema/events_schema.json",
+  "title": "events.csv row schema",
+  "description": "Schema for a single row in events.csv for the PipeRCA-Obs benchmark.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "episode_id",
+    "event_ts",
+    "asset_id",
+    "layer",
+    "event_type",
+    "source_system",
+    "evidence_type",
+    "summary",
+    "raw_evidence_ref",
+    "is_initiating_event",
+    "is_manifestation_event",
+    "is_observed",
+    "observation_delay_sec",
+    "contradiction_flag",
+    "confidence_score"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^evt_[A-Za-z0-9_\\-]+$",
+      "description": "Stable event identifier."
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^ep_[A-Za-z0-9_\\-]+$",
+      "description": "Foreign key to episodes.csv."
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp at which the event occurred."
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^ast_[A-Za-z0-9_\\-]+$",
+      "description": "Asset on which the event occurred."
+    },
+    "layer": {
+      "type": "string",
+      "enum": ["data", "compute", "orchestration", "security", "observability"],
+      "description": "System layer associated with the event."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "schema_change",
+        "permission_denied",
+        "task_retry",
+        "oom_kill",
+        "data_quality_alert",
+        "deployment_change",
+        "credential_rotation",
+        "job_failure",
+        "scheduler_misfire",
+        "freshness_breach",
+        "lineage_break",
+        "api_failure",
+        "monitor_gap",
+        "backfill_triggered"
+      ],
+      "description": "Normalized event type."
+    },
+    "event_subtype": {
+      "type": ["string", "null"],
+      "description": "Optional finer-grained subtype."
+    },
+    "source_system": {
+      "type": "string",
+      "enum": [
+        "airflow",
+        "spark",
+        "dbt",
+        "kafka",
+        "snowflake",
+        "kubernetes",
+        "iam",
+        "datadog",
+        "prometheus",
+        "custom_app",
+        "s3",
+        "bigquery"
+      ],
+      "description": "Originating system or platform."
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": ["metric", "log", "trace", "lineage", "config_diff", "audit_event", "alert"],
+      "description": "Primary evidence modality associated with the event."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One-sentence normalized event description."
+    },
+    "raw_evidence_ref": {
+      "type": "string",
+      "pattern": "^evi_[A-Za-z0-9_\\-]+$",
+      "description": "Pointer to a supporting artifact in evidence_index.csv."
+    },
+    "is_initiating_event": {
+      "type": "boolean",
+      "description": "True only for the adjudicated initiating event."
+    },
+    "is_manifestation_event": {
+      "type": "boolean",
+      "description": "True if this is where failure first became visible."
+    },
+    "is_observed": {
+      "type": "boolean",
+      "description": "False if event exists in latent truth but is hidden in the observed view."
+    },
+    "observation_delay_sec": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Delay between event occurrence and observability in seconds."
+    },
+    "contradiction_flag": {
+      "type": "boolean",
+      "description": "Whether this event's evidence contradicts other evidence."
+    },
+    "contradiction_group_id": {
+      "type": ["string", "null"],
+      "pattern": "^cg_[A-Za-z0-9_\\-]+$",
+      "description": "Shared identifier for contradictory items when applicable."
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Annotation confidence score for this event."
+    }
+  },
+  "examples": [
+    {
+      "event_id": "evt_credential_rotation_001",
+      "episode_id": "ep_001",
+      "event_ts": "2026-02-15T01:00:00Z",
+      "asset_id": "ast_ingest_secret_001",
+      "layer": "security",
+      "event_type": "credential_rotation",
+      "event_subtype": "expired_token_rollover",
+      "source_system": "iam",
+      "evidence_type": "audit_event",
+      "summary": "A scheduled credential rotation invalidated the token used by the ingest job.",
+      "raw_evidence_ref": "evi_audit_001",
+      "is_initiating_event": true,
+      "is_manifestation_event": false,
+      "is_observed": false,
+      "observation_delay_sec": 1800,
+      "contradiction_flag": false,
+      "contradiction_group_id": null,
+      "confidence_score": 0.96
+    }
+  ]
+}

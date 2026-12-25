@@ -1,0 +1,10 @@
+evidence_type_code,evidence_type_label,description,typical_format,example_content,associated_layers
+log,Log,Timestamped free-text or structured log output from a job service or system component,text/plain or JSON,Executor OOM error message in Spark driver log,compute orchestration security
+metric,Metric,Time-series numerical measurements of system or data health indicators,CSV or JSON time-series,CPU usage percent memory usage bytes row count per batch,compute data observability
+trace,Trace,Distributed execution trace showing span relationships and latency across services,JSON trace format,End-to-end span tree for a pipeline DAG run,compute orchestration
+lineage,Lineage,Data lineage graph showing upstream and downstream dependencies between datasets and jobs,JSON or CSV graph,Upstream table feeding into downstream mart table,data orchestration
+audit,Audit Event,Security and access audit log recording authentication authorization and policy events,JSON or CSV,IAM permission denied event for service account,security
+config_diff,Configuration Diff,A diff or snapshot showing a change in configuration parameters between two versions,text diff or JSON,Batch size changed from 1000 to 100 in job config,orchestration compute
+schema_snapshot,Schema Snapshot,A point-in-time record of a table or dataset schema structure,JSON or Avro schema,Column type changed from INT to VARCHAR in source table,data
+alert,Alert,A triggered alert from a monitoring system indicating a threshold breach or anomaly,JSON or text,SLA alert fired for daily pipeline at 06:00,observability
+incident_note,Incident Note,A human-written note or postmortem annotation attached to an episode,markdown or text,On-call engineer notes that schema changed before incident,data compute orchestration security observability
