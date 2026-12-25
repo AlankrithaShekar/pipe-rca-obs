@@ -1,5 +1,10 @@
 # PipeRCA-Obs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25641332.svg)](https://doi.org/10.5281/zenodo.25641332)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Version](https://img.shields.io/badge/version-v0.1.1-blue.svg)](https://github.com/AlankrithaShekar/pipe-rca-obs/releases/tag/v0.1.1)
+[![GitHub](https://img.shields.io/badge/GitHub-pipe--rca--obs-black?logo=github)](https://github.com/AlankrithaShekar/pipe-rca-obs)
+
 PipeRCA-Obs is a reusable benchmark for root-cause analysis in enterprise-style data pipelines under partial observability.
 
 The benchmark is designed for a harder question than simple culprit localization: given a failure episode and imperfect evidence, can a method identify the **initiating event** that started the failure cascade, distinguish it from the later **manifestation event**, and reconstruct how the failure propagated across system layers.

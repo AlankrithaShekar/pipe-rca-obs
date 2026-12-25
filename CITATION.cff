@@ -17,8 +17,8 @@ abstract: >-
   data pipelines under partial observability. The dataset is organized around
   failure episodes with initiating-event labels, manifestation events,
   propagation structure, and cross-layer evidence.
-version: "0.1.0"
-date-released: "2026-12-24"
+version: "0.1.1"
+date-released: "2026-12-25"
 license: "MIT"
 keywords:
   - root-cause analysis
@@ -27,3 +27,5 @@ keywords:
   - temporal reasoning
   - benchmark dataset
   - incident diagnosis
+doi: "10.5281/zenodo.25641332"
+url: "https://github.com/AlankrithaShekar/pipe-rca-obs"
